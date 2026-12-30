@@ -1,0 +1,797 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienes una carta especial</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-rose': '#3FC1C0',
+        'accent-blush': '#CDF3F0',
+        'envelope-white': '#FFFFFF',
+        'envelope-fold': '#F1EDE6',
+        'ink-brown': '#2B211E',
+        'light-primary': '#1D3557',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D3557',
+        'light-on-primary-container': '#EBF1FC',
+        'light-secondary': '#14706F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CDF3F0',
+        'light-on-secondary-container': '#0B3D3D',
+        'light-tertiary': '#785926',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEEDA',
+        'light-on-tertiary-container': '#432C00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#1D3557',
+        'light-on-background': '#FFFFFF',
+        'light-surface': '#FDF9F1',
+        'light-on-surface': '#2B211E',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3EB',
+        'light-surface-container': '#F1EDE6',
+        'light-surface-container-high': '#ECE8E0',
+        'light-surface-variant': '#E6E2DA',
+        'light-on-surface-variant': '#5C4D47',
+        'light-outline': '#8C7B75',
+        'light-outline-variant': '#D9CFC7',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Dancing Script"', 'sans-serif'],
+        'body': ['"Cormorant Garamond"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['20px', { lineHeight: '32px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-md': ['17px', { lineHeight: '28px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'envelope-hover': '300ms',
+        'flap-open': '650ms',
+        'letter-emerge': '850ms',
+        'text-reveal': '700ms',
+      },
+      transitionDelay: {
+        'envelope-hover': '0ms',
+        'flap-open': '150ms',
+        'letter-emerge': '550ms',
+        'text-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'envelope-hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'flap-open': 'cubic-bezier(0.4, 0, 0.2, 1)',
+        'letter-emerge': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'text-reveal': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style data-stitch-css-vh="ed9ab0269ea3d619===
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Atmospheric deep twilight backdrop */
+    .stage-backdrop {
+      background:
+        radial-gradient(circle at 50% 35%, rgba(62, 95, 145, 0.42) 0%, rgba(29, 53, 87, 0.96) 62%, rgba(14, 29, 51, 1) 100%);
+    }
+
+    /* Subtle paper grain texture using pure CSS gradients */
+    .paper-texture {
+      background-color: #FDF9F1;
+      background-image:
+        radial-gradient(rgba(140, 123, 117, 0.045) 1px, transparent 0),
+        radial-gradient(rgba(63, 193, 192, 0.04) 1px, transparent 0),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0%, rgba(247, 243, 235, 0.35) 100%);
+      background-size: 22px 22px, 31px 31px, 100% 100%;
+      background-position: 0 0, 11px 13px, 0 0;
+    }
+
+    /* Slightly irregular organic postcard corners */
+    .letter-organic-shape {
+      border-radius: 14px 19px 15px 18px / 18px 14px 17px 15px;
+      box-shadow:
+        0 26px 64px rgba(7, 15, 30, 0.48),
+        0 6px 18px rgba(7, 15, 30, 0.22),
+        inset 0 0 0 1px rgba(217, 207, 199, 0.55);
+    }
+
+    /* Envelope geometry &amp; 3D flap mechanics */
+    .envelope-scene {
+      perspective: 1100px;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 300px;
+      height: 204px;
+      transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1), filter 350ms ease;
+      filter: drop-shadow(0 22px 36px rgba(6, 14, 28, 0.45));
+    }
+
+    @media (min-width: 640px) {
+      .envelope-wrapper {
+        width: 340px;
+        height: 228px;
+      }
+    }
+
+    .envelope-wrapper:hover {
+      transform: translateY(-6px) rotate(-1deg);
+      filter: drop-shadow(0 28px 44px rgba(6, 14, 28, 0.55));
+    }
+
+    .envelope-wrapper.is-nudging {
+      animation: envelopeNudge 480ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    @keyframes envelopeNudge {
+      0%   { transform: translateY(0) rotate(0deg) scale(1); }
+      25%  { transform: translateY(-4px) rotate(-2deg) scale(1.02); }
+      55%  { transform: translateY(-2px) rotate(1.8deg) scale(1.02); }
+      80%  { transform: translateY(0) rotate(-0.8deg) scale(1); }
+      100% { transform: translateY(0) rotate(0deg) scale(1); }
+    }
+
+    /* Inner sliding sheet inside envelope */
+    .envelope-sheet {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 14px;
+      height: 170px;
+      border-radius: 10px;
+      z-index: 2;
+      transform: translateY(0);
+      transition: transform 850ms cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 -2px 12px rgba(29, 53, 87, 0.12);
+    }
+
+    @media (min-width: 640px) {
+      .envelope-sheet {
+        height: 190px;
+      }
+    }
+
+    .envelope-wrapper.is-open .envelope-sheet {
+      transform: translateY(-108px);
+    }
+
+    /* Top triangular flap */
+    .envelope-flap-top {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform 650ms cubic-bezier(0.4, 0, 0.2, 1), z-index 0ms linear 320ms;
+      backface-visibility: visible;
+    }
+
+    .envelope-wrapper.is-open .envelope-flap-top {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* Wax seal on flap */
+    .wax-seal {
+      transition: transform 300ms ease, opacity 300ms ease;
+    }
+
+    .envelope-wrapper.is-open .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.7);
+    }
+
+    /* Stage transitions between Envelope &amp; Unfolded Letter */
+    .envelope-stage {
+      transition: opacity 550ms ease, transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-stage.is-hidden {
+      opacity: 0;
+      transform: translateY(36px) scale(0.92);
+      pointer-events: none;
+    }
+
+    .letter-stage {
+      transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1), transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .letter-stage.is-hidden {
+      opacity: 0;
+      transform: translateY(44px) scale(0.88);
+      pointer-events: none;
+    }
+
+    .letter-stage.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    /* Progressive ink reveal for each line of the letter */
+    .ink-reveal {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 750ms ease-out, transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ink-reveal.is-shown {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Falling particles */
+    @keyframes snowFall {
+      0%   { transform: translate(0, 0); opacity: 0; }
+      8%   { opacity: var(--alpha, 0.9); }
+      50%  { transform: translate(var(--drift-x, 20px), 52vh); }
+      90%  { opacity: var(--alpha, 0.9); }
+      100% { transform: translate(0, 106vh); opacity: 0; }
+    }
+
+    .floating-particle {
+      position: fixed;
+      top: -12px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 30;
+      animation: snowFall var(--duration, 9s) linear both;
+    }
+
+        @media (prefers-reduced-motion: reduce) {
+      .envelope-wrapper,
+      .envelope-sheet,
+      .envelope-flap-top,
+      .envelope-stage,
+      .letter-stage,
+      .ink-reveal {
+        transition-duration: 1ms !important;
+        animation: none !important;
+      }
+      .floating-particle {
+        display: none !important;
+      }
+    }
+  ">
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Atmospheric deep twilight backdrop */
+    .stage-backdrop {
+      background:
+        radial-gradient(circle at 50% 35%, rgba(62, 95, 145, 0.42) 0%, rgba(29, 53, 87, 0.96) 62%, rgba(14, 29, 51, 1) 100%);
+    }
+
+    /* Subtle paper grain texture using pure CSS gradients */
+    .paper-texture {
+      background-color: #FDF9F1;
+      background-image:
+        radial-gradient(rgba(140, 123, 117, 0.045) 1px, transparent 0),
+        radial-gradient(rgba(63, 193, 192, 0.04) 1px, transparent 0),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0%, rgba(247, 243, 235, 0.35) 100%);
+      background-size: 22px 22px, 31px 31px, 100% 100%;
+      background-position: 0 0, 11px 13px, 0 0;
+    }
+
+    /* Slightly irregular organic postcard corners */
+    .letter-organic-shape {
+      border-radius: 14px 19px 15px 18px / 18px 14px 17px 15px;
+      box-shadow:
+        0 26px 64px rgba(7, 15, 30, 0.48),
+        0 6px 18px rgba(7, 15, 30, 0.22),
+        inset 0 0 0 1px rgba(217, 207, 199, 0.55);
+    }
+
+    /* Envelope geometry & 3D flap mechanics */
+    .envelope-scene {
+      perspective: 1100px;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 300px;
+      height: 204px;
+      transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1), filter 350ms ease;
+      filter: drop-shadow(0 22px 36px rgba(6, 14, 28, 0.45));
+    }
+
+    @media (min-width: 640px) {
+      .envelope-wrapper {
+        width: 340px;
+        height: 228px;
+      }
+    }
+
+    .envelope-wrapper:hover {
+      transform: translateY(-6px) rotate(-1deg);
+      filter: drop-shadow(0 28px 44px rgba(6, 14, 28, 0.55));
+    }
+
+    .envelope-wrapper.is-nudging {
+      animation: envelopeNudge 480ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    @keyframes envelopeNudge {
+      0%   { transform: translateY(0) rotate(0deg) scale(1); }
+      25%  { transform: translateY(-4px) rotate(-2deg) scale(1.02); }
+      55%  { transform: translateY(-2px) rotate(1.8deg) scale(1.02); }
+      80%  { transform: translateY(0) rotate(-0.8deg) scale(1); }
+      100% { transform: translateY(0) rotate(0deg) scale(1); }
+    }
+
+    /* Inner sliding sheet inside envelope */
+    .envelope-sheet {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 14px;
+      height: 170px;
+      border-radius: 10px;
+      z-index: 2;
+      transform: translateY(0);
+      transition: transform 850ms cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 -2px 12px rgba(29, 53, 87, 0.12);
+    }
+
+    @media (min-width: 640px) {
+      .envelope-sheet {
+        height: 190px;
+      }
+    }
+
+    .envelope-wrapper.is-open .envelope-sheet {
+      transform: translateY(-108px);
+    }
+
+    /* Top triangular flap */
+    .envelope-flap-top {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform 650ms cubic-bezier(0.4, 0, 0.2, 1), z-index 0ms linear 320ms;
+      backface-visibility: visible;
+    }
+
+    .envelope-wrapper.is-open .envelope-flap-top {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* Wax seal on flap */
+    .wax-seal {
+      transition: transform 300ms ease, opacity 300ms ease;
+    }
+
+    .envelope-wrapper.is-open .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.7);
+    }
+
+    /* Stage transitions between Envelope & Unfolded Letter */
+    .envelope-stage {
+      transition: opacity 550ms ease, transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-stage.is-hidden {
+      opacity: 0;
+      transform: translateY(36px) scale(0.92);
+      pointer-events: none;
+    }
+
+    .letter-stage {
+      transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1), transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .letter-stage.is-hidden {
+      opacity: 0;
+      transform: translateY(44px) scale(0.88);
+      pointer-events: none;
+    }
+
+    .letter-stage.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    /* Progressive ink reveal for each line of the letter */
+    .ink-reveal {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 750ms ease-out, transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ink-reveal.is-shown {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Falling particles */
+    @keyframes snowFall {
+      0%   { transform: translate(0, 0); opacity: 0; }
+      8%   { opacity: var(--alpha, 0.9); }
+      50%  { transform: translate(var(--drift-x, 20px), 52vh); }
+      90%  { opacity: var(--alpha, 0.9); }
+      100% { transform: translate(0, 106vh); opacity: 0; }
+    }
+
+    .floating-particle {
+      position: fixed;
+      top: -12px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 30;
+      animation: snowFall var(--duration, 9s) linear both;
+    }
+
+        @media (prefers-reduced-motion: reduce) {
+      .envelope-wrapper,
+      .envelope-sheet,
+      .envelope-flap-top,
+      .envelope-stage,
+      .letter-stage,
+      .ink-reveal {
+        transition-duration: 1ms !important;
+        animation: none !important;
+      }
+      .floating-particle {
+        display: none !important;
+      }
+    }
+  </style>
+  <style>
+    /* Mobile layout */
+    body, main { min-height: 100vh; min-height: 100dvh; }
+
+    /* The open letter scrolls when it is taller than the screen */
+    #letter-stage { overflow-y: auto; align-items: flex-start; }
+    #letter-stage > article { margin: auto 0; }
+
+    @media (max-width: 639px) {
+      .envelope-wrapper {
+        width: min(300px, calc(100vw - 48px));
+        height: auto;
+        aspect-ratio: 300 / 204;
+      }
+      .envelope-sheet { height: 83%; }
+      #envelope-stage p { flex-wrap: wrap; justify-content: center; }
+      #open-btn, #close-btn { min-height: 44px; }
+      #letter-stage > article { padding: 28px 24px; }
+      #letter-stage footer { flex-wrap: wrap; }
+    }
+
+    /* Phone held sideways */
+    @media (max-height: 500px) {
+      main { padding-top: 16px; padding-bottom: 16px; }
+      #envelope-stage { gap: 12px; }
+      .envelope-wrapper { width: 240px; height: 161px; }
+      .envelope-sheet { height: 134px; }
+      .envelope-wrapper.is-open .envelope-sheet { transform: translateY(-70px); }
+    }
+  </style>
+</head>
+<body class="stage-backdrop text-light-on-background antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container overflow-x-hidden">
+
+  <!-- Ambient floating particles container -->
+  <div id="particles-layer" aria-hidden="true" class="fixed inset-0 pointer-events-none overflow-hidden z-30"></div>
+
+  <main class="relative w-full flex items-center justify-center px-gutter-lg py-section">
+
+    <!-- STATE 1: CLOSED ENVELOPE -->
+    <section id="envelope-stage" aria-label="Sobre cerrado" class="envelope-stage relative z-10 flex flex-col items-center justify-center gap-gutter-lg text-center">
+      <div class="envelope-scene">
+        <div id="envelope-card" role="button" tabindex="0" aria-label="Abrir carta especial" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="envelope-wrapper cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-light-on-primary rounded-DEFAULT">
+          <!-- Envelope back -->
+          <div class="absolute inset-0 bg-envelope-fold rounded-DEFAULT border border-light-outline-variant"></div>
+
+          <!-- Inner peeking letter sheet -->
+          <div class="envelope-sheet paper-texture border border-light-outline-variant flex flex-col items-center justify-start pt-gutter-md px-gutter-md">
+            <div class="w-12 h-0.5 bg-accent-rose rounded-full mb-gutter-sm opacity-70"></div>
+            <div class="w-3/4 h-1.5 bg-light-outline-variant rounded-full mb-gutter-xs opacity-50"></div>
+            <div class="w-1/2 h-1.5 bg-light-outline-variant rounded-full opacity-40"></div>
+          </div>
+
+          <!-- Envelope front pocket (left, right, bottom folds via crisp SVG) -->
+          <svg viewBox="0 0 340 228" class="absolute inset-0 w-full h-full z-10 pointer-events-none rounded-DEFAULT overflow-hidden" preserveAspectRatio="none" aria-hidden="true">
+            <!-- Left fold -->
+            <polygon points="0,0 170,124 0,228" fill="#F7F3EB"></polygon>
+            <!-- Right fold -->
+            <polygon points="340,0 170,124 340,228" fill="#F4EFE6"></polygon>
+            <!-- Bottom pocket -->
+            <polygon points="0,228 170,114 340,228" fill="#FFFFFF"></polygon>
+            <!-- Delicate fold crease lines -->
+            <polyline points="0,228 170,114 340,228" fill="none" stroke="#E6E2DA" stroke-width="1.2"></polyline>
+            <line x1="0" y1="0" x2="128" y2="93" stroke="#E6E2DA" stroke-width="1" opacity="0.6"></line>
+            <line x1="340" y1="0" x2="212" y2="93" stroke="#E6E2DA" stroke-width="1" opacity="0.6"></line>
+          </svg>
+
+          <!-- Top triangular flap -->
+          <div class="envelope-flap-top pointer-events-none">
+            <svg viewBox="0 0 340 132" class="w-full h-[58%] drop-shadow-sm" preserveAspectRatio="none" aria-hidden="true">
+              <polygon points="0,0 340,0 170,126" fill="#FFFFFF" stroke="#E6E2DA" stroke-width="1.2"></polygon>
+            </svg>
+            <!-- Soft rose wax seal -->
+            <div class="wax-seal absolute left-1/2 top-[54%] -translate-x-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-light-secondary-container border-2 border-accent-rose shadow-md flex items-center justify-center">
+              <svg viewBox="0 0 24 24" class="w-5 h-5 text-light-secondary fill-current" aria-hidden="true">
+                <path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prompt copy & open button -->
+      <div class="flex flex-col items-center gap-gutter-md mt-gutter-xs">
+        <p class="font-headline text-headline-lg-mobile sm:text-headline-lg text-light-on-primary tracking-wide inline-flex items-center gap-gutter-sm" data-design-text-token="headline-lg">
+          <span>Tienes una carta esperando</span>
+          <svg viewBox="0 0 28 22" class="w-7 h-5 inline-block drop-shadow-sm" aria-hidden="true">
+            <rect x="1" y="1" width="26" height="20" rx="3" fill="#FDF9F1" stroke="#3FC1C0" stroke-width="1.5"></rect>
+            <polyline points="2,2 14,12 26,2" fill="none" stroke="#3FC1C0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></polyline>
+          </svg>
+        </p>
+
+        <!-- COMPONENT: button-primary -->
+        <button id="open-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-sm rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg shadow-lg transition-transform duration-envelope-hover ease-envelope-hover hover:scale-105 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary cursor-pointer">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">mail</span>
+          <span data-design-text-token="label-lg">Abrir carta</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- STATE 2: COMPACT POSTCARD-SIZED LETTER -->
+    <section id="letter-stage" aria-label="Carta abierta" aria-hidden="true" class="letter-stage is-hidden fixed inset-0 z-20 flex items-center justify-center px-gutter-md py-gutter-lg pointer-events-none">
+      <!-- COMPONENT: card-action -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="paper-texture letter-organic-shape relative w-full max-w-[430px] text-light-on-surface px-gutter-lg py-gutter-xl sm:px-gutter-xl sm:py-gutter-xl">
+        <!-- Delicate inner botanical & stitched frame -->
+        <div class="pointer-events-none absolute inset-3 rounded-DEFAULT border border-light-outline-variant opacity-45" aria-hidden="true"></div>
+
+        <!-- Top-right hand-drawn floral corner flourish -->
+        <svg viewBox="0 0 80 80" class="pointer-events-none absolute top-4 right-4 w-14 h-14 text-accent-rose opacity-80" fill="none" aria-hidden="true">
+          <path d="M52 18 C46 28, 36 32, 24 30" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path>
+          <path d="M44 26 C40 20, 34 18, 30 22 C34 26, 40 28, 44 26 Z" fill="#CDF3F0" stroke="currentColor" stroke-width="1"></path>
+          <path d="M54 24 C60 18, 66 22, 62 28 C58 32, 54 28, 54 24 Z" fill="#CDF3F0" stroke="currentColor" stroke-width="1"></path>
+          <circle cx="50" cy="21" r="2.2" fill="#14706F"></circle>
+        </svg>
+
+        <!-- SLOT: header (Greeting) -->
+        <header class="relative z-10 mb-gutter-lg pr-10">
+          <h1 class="ink-reveal font-headline text-headline-lg-mobile sm:text-headline-lg text-light-on-surface inline-flex items-center gap-gutter-xs" data-design-text-token="headline-lg" data-reveal-order="1">
+            <span>Para Ari</span>
+          </h1>
+          <!-- Subtle hand-drawn underline -->
+          <svg viewBox="0 0 160 10" class="ink-reveal w-36 h-2.5 mt-gutter-xs text-accent-rose" fill="none" data-reveal-order="1" aria-hidden="true">
+            <path d="M2 6 Q 45 1, 90 5 T 156 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+          </svg>
+        </header>
+
+        <!-- SLOT: body (Short emotional message with generous whitespace) -->
+        <div class="relative z-10 flex flex-col gap-gutter-md mb-gutter-xl">
+          <p class="ink-reveal font-body text-body-md sm:text-body-lg text-light-on-surface text-pretty" data-design-text-token="body-lg" data-reveal-order="2">
+            Hola, sé que estas ocupada y por eso te escribo por aqui
+          </p>
+          <p class="ink-reveal font-body text-body-md sm:text-body-lg text-light-on-surface text-pretty" data-design-text-token="body-lg" data-reveal-order="3">
+            Tampoco quiero incomodarte, me cayó muy bien tu buena onda. Si te animas, me encantaría que nos conozcamos mejor.
+          </p>
+          <p class="ink-reveal font-body text-body-md sm:text-body-lg text-light-on-surface italic inline-flex items-center gap-gutter-xs" data-design-text-token="body-lg" data-reveal-order="4">
+            <span>Atte: Jefferson xd </span>
+          </p>
+        </div>
+
+        <!-- SLOT: actions (Handwritten sign-off & close button) -->
+        <footer class="relative z-10 flex items-center justify-between gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+          <div class="ink-reveal flex items-center gap-gutter-xs" data-reveal-order="5">
+            <span class="font-headline text-headline-md text-light-secondary" data-design-text-token="headline-md">
+          946091418
+            </span>
+          </div>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button id="close-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="ink-reveal inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md shadow-sm transition-transform duration-envelope-hover ease-envelope-hover hover:scale-105 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary cursor-pointer" data-reveal-order="5">
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">mark_email_read</span>
+            <span data-design-text-token="label-md">Cerrar carta</span>
+          </button>
+        </footer>
+      </article>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const envelopeStage = document.getElementById('envelope-stage');
+      const envelopeCard = document.getElementById('envelope-card');
+      const openBtn = document.getElementById('open-btn');
+      const letterStage = document.getElementById('letter-stage');
+      const closeBtn = document.getElementById('close-btn');
+      const particlesLayer = document.getElementById('particles-layer');
+      const revealItems = Array.from(document.querySelectorAll('.ink-reveal'));
+
+      let isAnimating = false;
+      let isOpen = false;
+      let particleInterval = null;
+      let timers = [];
+
+      function clearTimers() {
+        timers.forEach((t) => clearTimeout(t));
+        timers = [];
+      }
+
+      function spawnParticle(initialDelay) {
+        if (!isOpen) return;
+        const el = document.createElement('div');
+        el.className = 'floating-particle';
+
+        const size = 3 + Math.random() * 5;
+        const duration = 7 + Math.random() * 6;
+        const colors = ['#FFFFFF', '#CDF3F0', '#7FE0DC', '#3FC1C0'];
+        const color = colors[Math.floor(Math.random() * colors.length)];
+
+        el.style.left = Math.random() * 100 + '%';
+        el.style.width = el.style.height = size + 'px';
+        el.style.background = color;
+        el.style.boxShadow = '0 0 ' + size * 1.5 + 'px ' + color;
+        el.style.animationDelay = -(initialDelay || 0) + 's';
+        el.style.setProperty('--duration', duration + 's');
+        el.style.setProperty('--drift-x', (Math.random() - 0.5) * 80 + 'px');
+        el.style.setProperty('--alpha', 0.55 + Math.random() * 0.45);
+
+        particlesLayer.appendChild(el);
+        setTimeout(() => el.remove(), duration * 1000 + 200);
+      }
+
+      function startParticles() {
+        stopParticles();
+        // Some start already part-way down so the screen is not empty
+        for (let i = 0; i < 30; i++) {
+          spawnParticle(Math.random() * 6);
+        }
+        particleInterval = setInterval(spawnParticle, 180);
+      }
+
+            function stopParticles() {
+        if (particleInterval) {
+          clearInterval(particleInterval);
+          particleInterval = null;
+        }
+        particlesLayer.innerHTML = '';
+      }
+
+      function openLetter() {
+        if (isAnimating || isOpen) return;
+        isAnimating = true;
+        clearTimers();
+
+        // 1. Subtle envelope nudge
+        envelopeCard.classList.add('is-nudging');
+
+        // 2. Open flap & slide sheet out
+        timers.push(setTimeout(() => {
+          envelopeCard.classList.add('is-open');
+        }, 220));
+
+        // 3. Fade envelope away & bring compact letter card to center
+        timers.push(setTimeout(() => {
+          envelopeStage.classList.add('is-hidden');
+          letterStage.classList.remove('is-hidden');
+          letterStage.classList.add('is-visible');
+          letterStage.setAttribute('aria-hidden', 'false');
+          isOpen = true;
+        }, 1050));
+
+        // 4. Progressive ink reveal of greeting, message lines, and sign-off
+        timers.push(setTimeout(() => {
+          revealItems.forEach((item) => {
+            const order = parseInt(item.getAttribute('data-reveal-order') || '1', 10);
+            timers.push(setTimeout(() => {
+              item.classList.add('is-shown');
+            }, (order - 1) * 480));
+          });
+        }, 1350));
+
+        // 5. Start falling particles after letter finishes opening
+        timers.push(setTimeout(() => {
+          startParticles();
+          isAnimating = false;
+        }, 2200));
+      }
+
+      function closeLetter() {
+        if (isAnimating || !isOpen) return;
+        isAnimating = true;
+        clearTimers();
+        stopParticles();
+
+        // 1. Hide letter card smoothly
+        letterStage.classList.remove('is-visible');
+        letterStage.classList.add('is-hidden');
+        letterStage.setAttribute('aria-hidden', 'true');
+
+        // 2. Reset progressive ink lines
+        timers.push(setTimeout(() => {
+          revealItems.forEach((item) => item.classList.remove('is-shown'));
+          envelopeStage.classList.remove('is-hidden');
+        }, 420));
+
+        // 3. Fold sheet back & close flap
+        timers.push(setTimeout(() => {
+          envelopeCard.classList.remove('is-open');
+          envelopeCard.classList.remove('is-nudging');
+          isOpen = false;
+          isAnimating = false;
+        }, 680));
+      }
+
+      envelopeCard.addEventListener('click', openLetter);
+      openBtn.addEventListener('click', openLetter);
+      closeBtn.addEventListener('click', closeLetter);
+
+      envelopeCard.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openLetter();
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>
